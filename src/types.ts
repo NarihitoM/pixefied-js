@@ -3,7 +3,7 @@ export type ImageInput = string | Uint8Array | ArrayBuffer;
 export type ImageType = "photo" | "screenshot" | "document" | "illustration" | "graphic";
 export type BrightnessLevel = "dark" | "balanced" | "light";
 export type SharpnessLevel = "blurry" | "soft" | "sharp";
-export type AnalysisTask = "analytics" | "classify" | "ocr";
+export type AnalysisTask = "analytics" | "classify" | "detect" | "ocr";
 export type ModelPreset = "general" | "anime" | "custom";
 export type PromptFormat = "markdown" | "xml" | "compact" | "json";
 

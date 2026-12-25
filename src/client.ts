@@ -52,7 +52,7 @@ export class PixefiedClient {
     this.baseUrl = (options?.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
     this.apiKey = options?.apiKey;
     this.defaultPreset = options?.preset ?? "general";
-    this.defaultTasks = options?.tasks ?? ["analytics", "classify"];
+    this.defaultTasks = options?.tasks ?? ["analytics", "classify", "detect"];
     this.defaultTopK = options?.topK ?? 5;
     this.defaultMinConfidence = options?.minConfidence ?? 0.25;
     this.customModel = options?.customModel;
