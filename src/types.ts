@@ -102,7 +102,7 @@ export interface TrainSampleInput {
 }
 
 export interface PixefiedClientOptions {
-  baseUrl: string;
+  baseUrl?: string;
   apiKey?: string;
   preset?: ModelPreset;
   tasks?: AnalysisTask[];

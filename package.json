@@ -31,6 +31,14 @@
     "sdk"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/NarihitoM/pixefied-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NarihitoM/pixefied-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NarihitoM/pixefied-js/issues"
+  },
   "devDependencies": {
     "@types/node": "^22.13.10",
     "tsup": "^8.4.0",

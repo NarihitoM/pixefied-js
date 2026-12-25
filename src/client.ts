@@ -12,6 +12,8 @@ import type {
 } from "./types.js";
 import { formatPrompt } from "./formatter.js";
 
+export const DEFAULT_BASE_URL = "https://pixefied-server.vercel.app";
+
 function bytesToBase64(bytes: Uint8Array): string {
   if (typeof Buffer !== "undefined") {
     return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString("base64");
@@ -46,15 +48,15 @@ export class PixefiedClient {
   private customModel?: CustomModelData;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(options: PixefiedClientOptions) {
-    this.baseUrl = options.baseUrl.replace(/\/+$/, "");
-    this.apiKey = options.apiKey;
-    this.defaultPreset = options.preset ?? "general";
-    this.defaultTasks = options.tasks ?? ["analytics", "classify"];
-    this.defaultTopK = options.topK ?? 5;
-    this.defaultMinConfidence = options.minConfidence ?? 0.25;
-    this.customModel = options.customModel;
-    this.fetchImpl = options.fetchImpl ?? fetch;
+  constructor(options?: PixefiedClientOptions) {
+    this.baseUrl = (options?.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
+    this.apiKey = options?.apiKey;
+    this.defaultPreset = options?.preset ?? "general";
+    this.defaultTasks = options?.tasks ?? ["analytics", "classify"];
+    this.defaultTopK = options?.topK ?? 5;
+    this.defaultMinConfidence = options?.minConfidence ?? 0.25;
+    this.customModel = options?.customModel;
+    this.fetchImpl = options?.fetchImpl ?? fetch;
   }
 
   setCustomModel(model: CustomModelData): void {

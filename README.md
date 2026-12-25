@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/logo.png" alt="pixefied" width="100%" />
+  <img src="https://raw.githubusercontent.com/NarihitoM/pixefied-js/main/assets/logo.png" alt="pixefied" width="100%" />
 </p>
 
 # pixefied
@@ -17,10 +17,7 @@ npm install pixefied
 ```ts
 import { PixefiedClient } from "pixefied";
 
-const client = new PixefiedClient({
-  baseUrl: "https://your-app.vercel.app",
-});
-
+const client = new PixefiedClient();
 const result = await client.analyze("./sample.png");
 
 console.log(result.description);
@@ -55,5 +52,5 @@ npm install
 npm run typecheck
 npm run build
 npm test
-npm publish
+npm publish --access public
 ```

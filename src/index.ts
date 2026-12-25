@@ -1,4 +1,4 @@
-export { PixefiedClient } from "./client.js";
+export { DEFAULT_BASE_URL, PixefiedClient } from "./client.js";
 export { formatPrompt } from "./formatter.js";
 export type {
   AnalysisMeta,

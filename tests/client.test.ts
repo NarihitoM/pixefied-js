@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PixefiedClient, formatPrompt } from "../src/index.js";
+import { DEFAULT_BASE_URL, PixefiedClient, formatPrompt } from "../src/index.js";
 import type { AnalysisResultData } from "../src/types.js";
 
 const mockResult: AnalysisResultData = {
@@ -32,19 +32,22 @@ describe("pixefied npm SDK", () => {
     expect(JSON.parse(formatPrompt(mockResult, { format: "json" }))).toEqual(mockResult);
   });
 
-  it("calls analyze endpoint and attaches toPrompt helper", async () => {
-    const fakeFetch: typeof fetch = async () =>
-      new Response(JSON.stringify(mockResult), {
+  it("calls analyze endpoint using default baseUrl and attaches toPrompt helper", async () => {
+    let calledUrl = "";
+    const fakeFetch: typeof fetch = async (input) => {
+      calledUrl = String(input);
+      return new Response(JSON.stringify(mockResult), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       });
+    };
 
     const client = new PixefiedClient({
-      baseUrl: "https://pixefied.vercel.app",
       fetchImpl: fakeFetch,
     });
 
     const result = await client.analyze("data:image/png;base64,AAAA");
+    expect(calledUrl).toBe(`${DEFAULT_BASE_URL}/api/analyze`);
     expect(result.meta.imageType).toBe("illustration");
     expect(result.toPrompt({ format: "compact" })).toContain("anime character (92%)");
   });
