@@ -34,7 +34,13 @@ async function serializeImageInput(input: ImageInput): Promise<string> {
     const fileBytes = await readFile(input);
     return `data:application/octet-stream;base64,${fileBytes.toString("base64")}`;
   }
-  const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+  if (input instanceof Uint8Array) {
+    return `data:application/octet-stream;base64,${bytesToBase64(input)}`;
+  }
+  if (input instanceof ArrayBuffer) {
+    return `data:application/octet-stream;base64,${bytesToBase64(new Uint8Array(input))}`;
+  }
+  const bytes = new Uint8Array(await input.arrayBuffer());
   return `data:application/octet-stream;base64,${bytesToBase64(bytes)}`;
 }
 

@@ -1,4 +1,4 @@
-export type ImageInput = string | Uint8Array | ArrayBuffer;
+export type ImageInput = string | Uint8Array | ArrayBuffer | Blob;
 
 export type ImageType = "photo" | "screenshot" | "document" | "illustration" | "graphic";
 export type BrightnessLevel = "dark" | "balanced" | "light";

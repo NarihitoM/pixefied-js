@@ -24,6 +24,18 @@ console.log(result.description);
 console.log(result.toPrompt({ format: "markdown" }));
 ```
 
+## Supported Inputs (No Local File Needed)
+
+Pass images directly from backend APIs, browsers, URLs, or disk:
+
+```ts
+await client.analyze(req.file.buffer);
+await client.analyze(file);
+await client.analyze("https://example.com/photo.jpg");
+await client.analyze("data:image/png;base64,...");
+await client.analyze("./sample.png");
+```
+
 ## Train & Classify Custom Labels
 
 ```ts
